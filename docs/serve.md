@@ -45,8 +45,13 @@ pocket-tts serve --default-voice "./my_voice.wav"
 
 Once the server is running, navigate to `http://localhost:8000` to access the web interface.
 
+Minimal UI (default)
+- The UI starts in a minimal mode focused on a single text input and generate/play controls.
+- Advanced functionality (multi-segment workflow, combined MP3, and timeline mixer) is available inside a collapsed “Advanced tools” panel on the page.
+- You can expand “Advanced tools” to access the previous full feature set without leaving the page.
+
 ### Timeline Mixer (Web UI)
-The web UI includes a timeline-based mixer at the bottom that lets you:
+In the Advanced tools panel, the web UI includes a timeline-based mixer that lets you:
 - Trim each generated TTS segment or imported music file with draggable in/out handles
 - Drag clips horizontally to position them on a timeline (supports overlaps for real mixing)
 - Import an external music/audio file via the “Add Music” button
