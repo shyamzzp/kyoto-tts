@@ -27,7 +27,7 @@
 </head>
 <body class="bg-gray-50 min-h-screen">
     <!-- Top Navigation -->
-    <nav class="fixed inset-x-0 top-0 z-20 bg-white shadow">
+    <nav class="fixed inset-x-0 top-0 z-20 bg-white border-b">
         <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
             <div class="flex items-center space-x-2">
                 <span class="text-lg font-semibold">Pocket TTS</span>
@@ -44,7 +44,7 @@
 
     <!-- Overlay and Sidebar (Settings Drawer) -->
     <div id="settings-overlay" class="fixed inset-0 bg-black/30 hidden z-30"></div>
-    <aside id="settings-drawer" class="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-xl transform translate-x-full transition-transform z-40">
+    <aside id="settings-drawer" class="fixed right-0 top-0 h-full w-full max-w-md bg-white border-l transform translate-x-full transition-transform z-40">
         <div class="flex items-center justify-between px-4 py-3 border-b">
             <h2 class="text-lg font-semibold">Settings</h2>
             <button id="close-settings" class="p-2 rounded hover:bg-gray-100" aria-label="Close settings" title="Close settings">
@@ -90,89 +90,99 @@
     <!-- Main Content -->
     <div class="max-w-6xl mx-auto p-4 space-y-4 pt-20">
         <div class="flex items-center justify-between">
-            <h1 class="text-xl font-semibold">Segments</h1>
-            <div class="flex items-center gap-2">
-                <button id="add-card-btn" class="inline-flex items-center gap-1 px-3 py-2 rounded text-white bg-blue-600 hover:bg-blue-700" aria-label="Add segment" title="Add segment">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6"/>
-                    </svg>
-                    <span>Add segment</span>
-                </button>
-            </div>
+            <h1 class="text-xl font-semibold">Text</h1>
         </div>
 
         <!-- Cards container -->
         <div id="cards" class="space-y-3"></div>
 
-        <!-- Combined controls -->
-        <div class="bg-white p-4 rounded-lg shadow">
-            <div class="flex items-center gap-2">
-                <button id="generate-combined-btn" class="w-10 h-10 p-2 rounded text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center" aria-label="Generate Combined (MP3)" title="Generate Combined (MP3)">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9v6l4.5-3-4.5-3Z"/>
-                    </svg>
-                    <span class="sr-only">Generate Combined (MP3)</span>
-                </button>
-                <p class="text-xs text-gray-500">Generation runs sequentially in card order.</p>
+        <!-- Advanced tools (collapsed by default) -->
+        <details id="advanced-tools" class="bg-white p-4 rounded border">
+            <summary class="cursor-pointer text-sm font-medium text-gray-700">Advanced tools</summary>
+
+            <!-- Cards header with Add segment button -->
+            <div class="flex items-center justify-between mt-3">
+                <h2 class="text-base font-semibold">Segments</h2>
+                <div class="flex items-center gap-2">
+                    <button id="add-card-btn" class="inline-flex items-center gap-1 px-3 py-2 rounded text-white bg-blue-600 hover:bg-blue-700" aria-label="Add segment" title="Add segment">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6"/>
+                        </svg>
+                        <span>Add segment</span>
+                    </button>
+                </div>
             </div>
 
-            <div id="combined-audio-section" class="hidden mt-4">
+            <!-- Combined controls -->
+            <div class="bg-white p-4 rounded border mt-3">
+                <div class="flex items-center gap-2">
+                    <button id="generate-combined-btn" class="w-10 h-10 p-2 rounded text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center" aria-label="Generate Combined (MP3)" title="Generate Combined (MP3)">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9v6l4.5-3-4.5-3Z"/>
+                        </svg>
+                        <span class="sr-only">Generate Combined (MP3)</span>
+                    </button>
+                    <p class="text-xs text-gray-500">Generation runs sequentially in card order.</p>
+                </div>
+
+                <div id="combined-audio-section" class="hidden mt-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-semibold flex items-center gap-2">Combined Audio
+                            <span class="text-xs text-gray-500 font-normal">(MP3)</span>
+                        </h3>
+                        <!-- Title and icons on the same line -->
+                        <div class="flex items-center gap-2">
+                            <a id="combined-download-link" class="inline-flex items-center text-blue-600 text-sm hover:underline" aria-label="Download Combined" title="Download Combined MP3">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M7.5 12l4.5 4.5L16.5 12M12 3v13.5"/>
+                                </svg>
+                                <span class="sr-only">Download Combined</span>
+                            </a>
+                        </div>
+                    </div>
+                    <audio id="combined-audio" controls class="w-full"></audio>
+                </div>
+            </div>
+
+            <!-- Timeline Mixer -->
+            <div class="bg-white p-4 rounded border mt-3">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-base font-semibold flex items-center gap-2">Combined Audio
-                        <span class="text-xs text-gray-500 font-normal">(MP3)</span>
-                    </h3>
-                    <!-- Title and icons on the same line -->
+                    <h3 class="text-base font-semibold">Timeline Mixer</h3>
                     <div class="flex items-center gap-2">
-                        <a id="combined-download-link" class="inline-flex items-center text-blue-600 text-sm hover:underline" aria-label="Download Combined" title="Download Combined MP3">
+                        <input id="music-file-input" type="file" accept="audio/*" class="hidden" />
+                        <button id="add-row-btn" class="px-3 py-2 rounded text-white bg-gray-700 hover:bg-gray-800">Add Row</button>
+                        <button id="add-music-btn" class="px-3 py-2 rounded text-white bg-blue-600 hover:bg-blue-700">Add Music</button>
+                        <button id="render-mix-btn" class="px-3 py-2 rounded text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-400 disabled:cursor-not-allowed">Render Mix (MP3)</button>
+                    </div>
+                </div>
+                <p class="text-xs text-gray-500 mt-1">Drag clips to set position. Use handles to trim start/end. Units are seconds.</p>
+                <div class="timeline-wrap mt-3 flex">
+                    <div id="track-headers" class="track-headers w-32 mr-2 flex-shrink-0"></div>
+                    <div id="timeline-scroller" class="flex-1 overflow-x-auto">
+                        <div id="timeline-bar" class="timeline-bar relative"></div>
+                    </div>
+                </div>
+                <div id="mix-audio-section" class="hidden mt-4">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-base font-semibold flex items-center gap-2">Mixed Audio <span class="text-xs text-gray-500 font-normal">(MP3)</span></h4>
+                        <a id="mix-download-link" class="inline-flex items-center text-blue-600 text-sm hover:underline" aria-label="Download Mix" title="Download Mix MP3">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M7.5 12l4.5 4.5L16.5 12M12 3v13.5"/>
                             </svg>
-                            <span class="sr-only">Download Combined</span>
+                            <span class="sr-only">Download Mix</span>
                         </a>
                     </div>
-                </div>
-                <audio id="combined-audio" controls class="w-full"></audio>
-            </div>
-        </div>
-
-        <!-- Timeline Mixer -->
-        <div class="bg-white p-4 rounded-lg shadow">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-semibold">Timeline Mixer</h3>
-                <div class="flex items-center gap-2">
-                    <input id="music-file-input" type="file" accept="audio/*" class="hidden" />
-                    <button id="add-row-btn" class="px-3 py-2 rounded text-white bg-gray-700 hover:bg-gray-800">Add Row</button>
-                    <button id="add-music-btn" class="px-3 py-2 rounded text-white bg-blue-600 hover:bg-blue-700">Add Music</button>
-                    <button id="render-mix-btn" class="px-3 py-2 rounded text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-400 disabled:cursor-not-allowed">Render Mix (MP3)</button>
+                    <audio id="mix-audio" controls class="w-full"></audio>
                 </div>
             </div>
-            <p class="text-xs text-gray-500 mt-1">Drag clips to set position. Use handles to trim start/end. Units are seconds.</p>
-            <div class="timeline-wrap mt-3 flex">
-                <div id="track-headers" class="track-headers w-32 mr-2 flex-shrink-0"></div>
-                <div id="timeline-scroller" class="flex-1 overflow-x-auto">
-                    <div id="timeline-bar" class="timeline-bar relative"></div>
-                </div>
-            </div>
-            <div id="mix-audio-section" class="hidden mt-4">
-                <div class="flex items-center justify-between">
-                    <h4 class="text-base font-semibold flex items-center gap-2">Mixed Audio <span class="text-xs text-gray-500 font-normal">(MP3)</span></h4>
-                    <a id="mix-download-link" class="inline-flex items-center text-blue-600 text-sm hover:underline" aria-label="Download Mix" title="Download Mix MP3">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M7.5 12l4.5 4.5L16.5 12M12 3v13.5"/>
-                        </svg>
-                        <span class="sr-only">Download Mix</span>
-                    </a>
-                </div>
-                <audio id="mix-audio" controls class="w-full"></audio>
-            </div>
-        </div>
+        </details>
     </div>
 
     <!-- Shortcuts Help Overlay -->
     <div id="shortcuts-overlay" class="fixed inset-0 bg-black/40 hidden z-50" aria-hidden="true">
         <div class="absolute inset-0 flex items-center justify-center p-4">
-            <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[80vh] overflow-auto p-6">
+            <div class="bg-white rounded border max-w-2xl w-full max-h-[80vh] overflow-auto p-6">
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-lg font-semibold">Keyboard Shortcuts</h2>
                     <button id="close-shortcuts" class="p-2 rounded hover:bg-gray-100" aria-label="Close shortcuts" title="Close shortcuts (Esc)">
@@ -340,7 +350,7 @@
 
         function createCardElement(id, indexLabel) {
             const wrapper = document.createElement('div');
-            wrapper.className = 'bg-white p-4 rounded-lg shadow space-y-3';
+            wrapper.className = 'bg-white p-4 rounded border space-y-3';
             wrapper.dataset.cardId = String(id);
 
             // Header with title + inline icons (same line)
@@ -597,9 +607,8 @@
             return card;
         }
 
-        // Initialize with two example cards
-        addCard("Hello world. I am Kyutai's Pocket TTS. I'm fast enough to run on small CPUs. I hope you'll like me.");
-        addCard('This is the second segment. You can enter different text here and generate another audio.');
+        // Initialize with a single minimal card
+        addCard('Type your text and click Generate.');
 
         addCardBtn.addEventListener('click', () => addCard());
 
